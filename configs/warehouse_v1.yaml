@@ -1,0 +1,38 @@
+camera:
+  camera_id: cam_01
+  name: Warehouse entrance camera
+  default_start_time: "2026-05-06T19:00:00"
+
+model:
+  name: yolov8n.pt
+  confidence_threshold: 0.35
+  tracker: bytetrack.yaml
+  classes:
+    - person
+
+policy:
+  restricted_after: "18:00"
+  alert_cooldown_seconds: 30
+
+zones:
+  - id: entrance
+    label: Entrance
+    type: normal
+    polygon:
+      - [0, 0]
+      - [450, 0]
+      - [450, 720]
+      - [0, 720]
+  - id: restricted_storage
+    label: Restricted storage
+    type: restricted
+    polygon:
+      - [760, 160]
+      - [1240, 160]
+      - [1240, 700]
+      - [760, 700]
+
+outputs:
+  events_path: outputs/events.jsonl
+  alerts_path: outputs/alerts.jsonl
+
